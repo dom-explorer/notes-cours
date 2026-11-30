@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Detailed study guide on conductors in electrostatic equilibrium, surface charge, cavities, and electrostatic energy.">
+  <title>Conductors in Electrostatic Equilibrium</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #586579;
+      --paper: #f5f7fb;
+      --card: #ffffff;
+      --line: #dce3ee;
+      --blue: #2557a7;
+      --blue-soft: #edf4ff;
+      --teal: #087f83;
+      --teal-soft: #e9f8f6;
+      --gold: #946200;
+      --gold-soft: #fff7df;
+      --red: #a33d3d;
+      --red-soft: #fff0ef;
+      --shadow: 0 8px 24px rgba(22, 39, 73, .07);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 2rem;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+            sans-serif;
+    }
+
+    .page {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 64px;
+    }
+
+    header {
+      padding: 42px;
+      border-radius: 24px;
+      color: white;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(255,255,255,.2), transparent 24%),
+        linear-gradient(135deg, #142d56, #24629b 65%, #178a91);
+      box-shadow: var(--shadow);
+    }
+
+    header .eyebrow {
+      margin: 0 0 10px;
+      color: #cfe4ff;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.1;
+      letter-spacing: -.035em;
+    }
+
+    header p {
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: #e6f1ff;
+      font-size: 1.08rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 28px;
+      padding: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    nav a {
+      display: inline-block;
+      padding: 7px 11px;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 650;
+      font-size: .91rem;
+      border-radius: 999px;
+      background: var(--blue-soft);
+    }
+
+    nav a:hover { background: #dceaff; }
+
+    section, .overview {
+      margin: 20px 0;
+      padding: 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 1.16rem;
+    }
+
+    p { margin: 10px 0; }
+
+    ul, ol { padding-left: 1.35rem; }
+    li { margin: 6px 0; }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .card {
+      padding: 18px;
+      background: #fbfcff;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+    }
+
+    .card h3 { margin-top: 0; }
+
+    .callout {
+      margin: 18px 0;
+      padding: 15px 18px;
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      background: var(--blue-soft);
+    }
+
+    .callout.teal {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .callout.gold {
+      border-color: #d6a21d;
+      background: var(--gold-soft);
+    }
+
+    .callout.red {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .equation {
+      overflow-x: auto;
+      margin: 14px 0;
+      padding: 15px 18px;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.13rem;
+      background: #f7f9fd;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    .pill {
+      display: inline-block;
+      margin: 2px 4px 2px 0;
+      padding: 3px 9px;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      margin: 14px 0;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    th, td {
+      padding: 12px 13px;
+      text-align: left;
+      vertical-align: top;
+      border: 1px solid var(--line);
+    }
+
+    th {
+      background: #eef3fb;
+      font-weight: 750;
+    }
+
+    details {
+      margin: 10px 0;
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fbfcff;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 22px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 700px) {
+      .page { width: min(100% - 20px, 1100px); padding-top: 12px; }
+      header { padding: 28px 22px; }
+      section, .overview { padding: 21px; }
+      .grid { grid-template-columns: 1fr; }
+      table { font-size: .92rem; }
+      th, td { padding: 9px; }
+    }
+
+    @media print {
+      body { background: white; }
+      .page { width: 100%; padding: 0; }
+      header, section, .overview { box-shadow: none; }
+      nav { display: none; }
+      section, .overview { break-inside: avoid; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">Electrostatics · Study guide</p>
+      <h1>Conductors in Electrostatic Equilibrium</h1>
+      <p>
+        A structured guide to the electric field inside conductors, surface
+        charge, equipotential behavior, cavities, shielding, and the energy
+        associated with charge distributions.
+      </p>
+    </header>
+
+    <nav aria-label="Table of contents">
+      <a href="#overview">Big picture</a>
+      <a href="#inside">Field inside</a>
+      <a href="#charge">Charge location</a>
+      <a href="#potential">Potential</a>
+      <a href="#surface-field">Surface field</a>
+      <a href="#energy">Energy</a>
+      <a href="#cavities">Cavities</a>
+      <a href="#shielding">Shielding</a>
+      <a href="#review">Review</a>
+    </nav>
+
+    <section class="overview" id="overview">
+      <h2>1. Big picture</h2>
+      <p class="lead">
+        In electrostatic equilibrium, a conductor has no electric field within
+        its metal, and any net excess charge resides on its surface.
+      </p>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Inside the metal</h3>
+          <p>
+            Free charges move in response to an electric field. They rearrange
+            until the field they create cancels the applied field, leaving the
+            total field inside the conductor equal to zero.
+          </p>
+        </article>
+        <article class="card">
+          <h3>At the surface</h3>
+          <p>
+            The electric field immediately outside the conductor is perpendicular
+            to the surface. Its normal component is related to the surface
+            charge density.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Potential</h3>
+          <p>
+            Since the electric field inside is zero, the electric potential is
+            constant throughout the metal. A conductor in electrostatic
+            equilibrium is an equipotential.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Cavities</h3>
+          <p>
+            A charge inside a cavity induces charge on the cavity wall. An empty
+            cavity is shielded from an externally applied electric field in the
+            situation described in the notes.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="inside">
+      <h2>2. Why the electric field inside a conductor is zero</h2>
+      <p>
+        A conductor contains free electrons. If an electric field is present
+        inside the material, those electrons experience a force and move. Their
+        redistribution creates an opposing electric field.
+      </p>
+
+      <div class="equation">
+        <strong>Applied field + induced opposing field = 0</strong><br>
+        <span>
+          <em>E</em><sub>applied</sub> + <em>E</em><sub>induced</sub> = 0
+          &nbsp;⇒&nbsp;
+          <em>E</em><sub>inside</sub> = 0
+        </span>
+      </div>
+
+      <p>
+        This redistribution happens quickly. The lecture notes estimate a
+        characteristic adjustment time of about
+        <strong>10<sup>−6</sup> seconds</strong> for most cases.
+      </p>
+
+      <div class="callout">
+        <strong>Equilibrium condition:</strong>
+        The electric field is zero everywhere inside the conducting material,
+        not merely at a selected point.
+      </div>
+
+      <h3>Consequences for charge density inside the metal</h3>
+      <p>
+        Gauss’s law in differential form connects the divergence of the electric
+        field with volume charge density:
+      </p>
+      <div class="equation">
+        ∇ · <em>E</em> = ρ / ε<sub>0</sub>
+      </div>
+      <p>
+        Because <em>E</em> is zero throughout the metal, its divergence there is
+        zero. Therefore the net volume charge density in the conducting
+        material is zero:
+      </p>
+      <div class="equation">
+        <em>E</em> = 0 throughout the metal
+        &nbsp;⇒&nbsp;
+        ∇ · <em>E</em> = 0
+        &nbsp;⇒&nbsp;
+        ρ = 0
+      </div>
+      <p class="small">
+        This statement concerns net excess charge in the bulk. It does not mean
+        that the metal has no atoms or microscopic positive and negative charges.
+      </p>
+    </section>
+
+    <section id="charge">
+      <h2>3. Where charge resides on a conductor</h2>
+      <p>
+        Since there is no net excess charge in the conducting material itself,
+        any net charge placed on an isolated conductor resides on its surface.
+        One example from the notes is transferring charge by touching a
+        conductor with a charged rod.
+      </p>
+
+      <h3>Induced surface charge</h3>
+      <p>
+        An external charge can cause charges in an initially neutral conductor
+        to rearrange. Negative and positive surface regions may form, even
+        though the conductor’s total charge remains zero.
+      </p>
+
+      <div class="callout teal">
+        <strong>Keep these ideas separate:</strong>
+        Surface charge may be redistributed locally without changing the total
+        charge of the conductor. If the conductor began neutral and no charge
+        was added or removed, its net charge remains zero.
+      </div>
+    </section>
+
+    <section id="potential">
+      <h2>4. Conductors are equipotential surfaces</h2>
+      <p>
+        The potential difference between points <em>a</em> and <em>b</em> is
+        related to the electric field by a line integral:
+      </p>
+
+      <div class="equation">
+        V(b) − V(a) = − ∫<sub>a</sub><sup>b</sup>
+        <em>E</em> · d<em>l</em>
+      </div>
+
+      <p>
+        For two points inside the metal, the field along the path is zero, so
+        the integral vanishes. Thus the potential difference is zero:
+      </p>
+
+      <div class="equation">
+        <em>E</em> = 0 inside
+        &nbsp;⇒&nbsp;
+        V(b) − V(a) = 0
+        &nbsp;⇒&nbsp;
+        V(b) = V(a)
+      </div>
+
+      <p>
+        The potential is therefore constant throughout the conductor. A point
+        on its surface and a point inside the metal have the same potential.
+      </p>
+
+      <h3>Why the field has no tangential component at the surface</h3>
+      <p>
+        In electrostatics, potential difference is path-independent. Compare a
+        path through the metal with a path that runs along the conductor’s
+        surface between the same endpoints. The path through the metal gives
+        zero potential difference because the field there is zero. The surface
+        path must therefore also give zero potential difference.
+      </p>
+      <p>
+        A nonzero electric-field component parallel to the surface would produce
+        a potential change along that surface path. Since there is no such
+        potential change, the tangential component must be zero.
+      </p>
+
+      <div class="equation">
+        E<sub>tangential</sub> = 0 at the surface
+      </div>
+    </section>
+
+    <section id="surface-field">
+      <h2>5. Electric field just outside the conductor</h2>
+      <p>
+        Since the tangential component of the electric field is zero at the
+        surface, the field immediately outside points perpendicular to the
+        conductor’s surface. The boundary condition recorded in the notes is:
+      </p>
+
+      <div class="equation">
+        <em>E</em><sub>outside</sub> =
+        (σ / ε<sub>0</sub>) <strong>n̂</strong>
+      </div>
+
+      <p>
+        Here, <em>σ</em> is the surface charge density, ε<sub>0</sub> is the
+        permittivity of free space, and <strong>n̂</strong> is the outward unit
+        normal to the surface.
+      </p>
+
+      <div class="callout">
+        <strong>Direction and magnitude:</strong>
+        The field has no component parallel to the surface. Its direction is
+        normal to the surface, and its magnitude is set by the surface charge
+        density.
+      </div>
+    </section>
+
+    <section id="energy">
+      <h2>6. Surface charge and electrostatic energy</h2>
+      <p>
+        The notes describe charges on a conductor as tending to get as far apart
+        as possible, and connect movement of charge to the electrostatic energy
+        of the configuration. The lecturer’s explanation included a
+        zero-temperature caveat.
+      </p>
+
+      <h3>Comparing a spherical shell and a uniformly charged solid ball</h3>
+      <p>
+        A uniformly charged spherical shell and a uniformly charged solid ball
+        with the same total charge <em>Q</em> and radius <em>R</em> produce the
+        same electric field outside. Their electrostatic energies differ:
+      </p>
+
+      <div class="equation">
+        W<sub>shell</sub> =
+        ½ · 1/(4πε<sub>0</sub>) · Q<sup>2</sup>/R
+      </div>
+
+      <div class="equation">
+        W<sub>ball</sub> =
+        ⅗ · 1/(4πε<sub>0</sub>) · Q<sup>2</sup>/R
+      </div>
+
+      <p>
+        Since ½ is less than ⅗, the shell has lower energy:
+      </p>
+
+      <div class="equation">
+        W<sub>shell</sub> &lt; W<sub>ball</sub>
+      </div>
+
+      <div class="callout gold">
+        <strong>Important comparison:</strong>
+        Same external field does not imply the same stored electrostatic
+        energy. The notes explicitly compare the shell and solid ball as an
+        example.
+      </div>
+    </section>
+
+    <section id="cavities">
+      <h2>7. Charges inside cavities and induced charge</h2>
+
+      <h3>A charge inside a cavity</h3>
+      <p>
+        If a charge +<em>q</em> is placed inside a cavity in a conductor, the
+        cavity surface acquires an induced charge of −<em>q</em>. If the
+        conductor was initially uncharged, charge conservation leaves
+        +<em>q</em> on its outer surface.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Location</th>
+            <th>Charge in the example</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Inside the cavity</td>
+            <td>+q</td>
+            <td>The charge placed in the cavity.</td>
+          </tr>
+          <tr>
+            <td>Cavity wall</td>
+            <td>−q</td>
+            <td>Induced charge balances the cavity charge.</td>
+          </tr>
+          <tr>
+            <td>Outer surface</td>
+            <td>+q</td>
+            <td>For an initially uncharged conductor, total charge is conserved.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Using a Gaussian surface in the metal</h3>
+      <p>
+        Draw a Gaussian surface entirely within the metal, surrounding the
+        cavity. The electric field on that Gaussian surface is zero because it
+        lies inside the conductor. Gauss’s law then says that the net enclosed
+        charge is zero:
+      </p>
+
+      <div class="equation">
+        ∮ <em>E</em> · d<strong>A</strong> =
+        Q<sub>enclosed</sub> / ε<sub>0</sub> = 0
+      </div>
+
+      <p>
+        The enclosed charge is the cavity charge plus the induced charge on the
+        cavity wall:
+      </p>
+
+      <div class="equation">
+        +q + q<sub>induced</sub> = 0
+        &nbsp;⇒&nbsp;
+        q<sub>induced</sub> = −q
+      </div>
+
+      <h3>Field lines</h3>
+      <p>
+        The notes state that electric field lines from the charge in the cavity
+        end on the induced charge on the cavity surface. They do not continue
+        into the metal, where the field must be zero.
+      </p>
+
+      <h3>More than one cavity</h3>
+      <p>
+        In the lecture’s example, separate cavities do not influence one another
+        in the charge-balance result: the induced charge on each cavity wall
+        balances the charge inside that cavity. The outer surface carries the
+        remaining net charge. If the cavity charges are equal and opposite, the
+        outer surface has zero net charge.
+      </p>
+
+      <h3>Spherical conductor with an arbitrarily shaped cavity</h3>
+      <p>
+        The notes consider an uncharged spherical conductor containing an
+        arbitrarily shaped cavity with a charge +<em>q</em>. The outer surface
+        charge distributes uniformly. The stated reasoning is that the outer
+        charge must produce zero electric field within the metal, and a
+        uniformly charged sphere produces zero field there by spherical
+        symmetry and Gauss’s law.
+      </p>
+      <p>
+        Consequently, the external field is the same as the field of a
+        uniformly charged spherical shell with total charge +<em>q</em>. In this
+        situation, the external field does not depend on where the charge is
+        located inside the cavity.
+      </p>
+    </section>
+
+    <section id="shielding">
+      <h2>8. Shielding an empty cavity</h2>
+      <p>
+        The notes state that the electric field inside an empty cavity in a
+        conductor is zero, even when an external electric field is applied. The
+        conductor’s surface charges shield the cavity.
+      </p>
+
+      <h3>Potential-based argument</h3>
+      <ol>
+        <li>
+          Choose two points in the conducting metal. Their potential difference
+          is zero because the electric field inside the metal is zero.
+        </li>
+        <li>
+          Electrostatic potential difference is path-independent.
+        </li>
+        <li>
+          Therefore, the potential difference between those same points is also
+          zero along a path that passes through the empty cavity.
+        </li>
+        <li>
+          The notes state that this holds for any path through the empty cavity.
+          Thus the electric field inside the empty cavity must be zero.
+        </li>
+      </ol>
+
+      <div class="equation">
+        V(b) − V(a) = − ∫<sub>a</sub><sup>b</sup>
+        <em>E</em> · d<em>l</em> = 0
+      </div>
+
+      <div class="callout teal">
+        <strong>Conclusion from the notes:</strong>
+        An empty cavity within the conductor is shielded from the applied
+        external field.
+      </div>
+    </section>
+
+    <section id="review">
+      <h2>9. Quick review</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Idea</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Electric field inside conducting material</td>
+            <td><em>E</em> = 0 at electrostatic equilibrium.</td>
+          </tr>
+          <tr>
+            <td>Net volume charge density in the metal</td>
+            <td>ρ = 0 in the conducting material.</td>
+          </tr>
+          <tr>
+            <td>Net excess charge on a conductor</td>
+            <td>Resides on the conductor’s surface.</td>
+          </tr>
+          <tr>
+            <td>Potential inside a conductor</td>
+            <td>Constant; the conductor is equipotential.</td>
+          </tr>
+          <tr>
+            <td>Tangential electric field at the surface</td>
+            <td>Zero.</td>
+          </tr>
+          <tr>
+            <td>Field just outside the surface</td>
+            <td><em>E</em><sub>outside</sub> = (σ/ε<sub>0</sub>) n̂.</td>
+          </tr>
+          <tr>
+            <td>Charge +q inside a cavity</td>
+            <td>Induces −q on the cavity wall.</td>
+          </tr>
+          <tr>
+            <td>Initially uncharged conductor with +q in a cavity</td>
+            <td>The outer surface carries +q in the described case.</td>
+          </tr>
+          <tr>
+            <td>Empty cavity in a conductor</td>
+            <td>The notes state the cavity is shielded from an external field.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Self-check questions</h3>
+      <details>
+        <summary>Why must free charges move if there is an electric field inside a conductor?</summary>
+        <p>
+          The field exerts a force on the conductor’s free charges. Their
+          redistribution creates an opposing field until the total field in the
+          metal is zero.
+        </p>
+      </details>
+
+      <details>
+        <summary>Why is a conductor equipotential in electrostatic equilibrium?</summary>
+        <p>
+          The electric field inside is zero, so the line integral that gives the
+          potential difference between interior points is zero. A surface point
+          and an interior point also have the same potential.
+        </p>
+      </details>
+
+      <details>
+        <summary>What induced charge appears on a cavity wall containing +q?</summary>
+        <p>
+          The cavity wall carries a total induced charge of −q, so the enclosed
+          charge measured by a Gaussian surface in the metal is zero.
+        </p>
+      </details>
+
+      <details>
+        <summary>How does the field just outside a conductor relate to surface charge?</summary>
+        <p>
+          It points normal to the surface and is given in the notes by
+          E<sub>outside</sub> = (σ/ε<sub>0</sub>) n̂.
+        </p>
+      </details>
+
+      <details>
+        <summary>Do the spherical shell and solid ball have equal electrostatic energy?</summary>
+        <p>
+          No. For the same Q and R, the notes give
+          W<sub>shell</sub> = ½(1/4πε<sub>0</sub>)(Q²/R) and
+          W<sub>ball</sub> = ⅗(1/4πε<sub>0</sub>)(Q²/R), so the shell has lower
+          energy.
+        </p>
+      </details>
+    </section>
+
+    <footer>
+      Prepared from the supplied notes on conductors and electrostatic
+      equilibrium. Symbols and equations have been formatted for readability.
+    </footer>
+  </main>
+</body>
+</html>
